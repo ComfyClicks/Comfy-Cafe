@@ -27,7 +27,9 @@ Select a dish to see a larger photo, its ingredients, price and calories. Use th
 
 ## Run locally
 
-Install Node.js and npm, then run these commands from the repository root.
+The site targets modern browsers and uses native JavaScript without a polyfill bundle.
+
+Install Node.js 22.15 or newer and npm, then run these commands from the repository root.
 
 ```sh
 npm ci

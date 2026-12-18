@@ -15,11 +15,12 @@ module.exports = {
     filename: '[name].[contenthash].js',
     path: path.resolve(__dirname, 'dist'),
     publicPath: '',
-    clean: true,
+    // Template-only assets are not re-emitted on CSS hot updates.
+    clean: isProduction,
   },
   devtool: isProduction ? false : 'eval-source-map',
   devServer: {
-    static: './dist',
+    static: false,
     hot: true,
     open: true,
     historyApiFallback: true,
@@ -37,7 +38,7 @@ module.exports = {
       } : false,
     }),
     new MiniCssExtractPlugin({
-      filename: '[name].[contenthash].css',
+      filename: isProduction ? '[name].[contenthash].css' : '[name].css',
     }),
     // Bundle analyzer - run with ANALYZE=true npm run build to see bundle composition
     ...(process.env.ANALYZE ? [new BundleAnalyzerPlugin({
@@ -49,33 +50,9 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.js$/,
-        exclude: /node_modules/,
-        use: {
-          loader: 'babel-loader',
-          options: {
-            presets: [
-              ['@babel/preset-env', {
-                useBuiltIns: 'usage',
-                corejs: '3.25',
-                targets: {
-                  browsers: [
-                    '> 1%',
-                    'last 2 versions',
-                    'not dead'
-                  ]
-                }
-              }]
-            ]
-          }
-        }
-      },
-      {
         test: /\.css$/i,
         use: [
-          isProduction
-            ? MiniCssExtractPlugin.loader
-            : 'style-loader',
+          MiniCssExtractPlugin.loader,
           'css-loader',
         ],
       },
