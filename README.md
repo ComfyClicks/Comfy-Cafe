@@ -28,8 +28,6 @@ at 5 AM, noon and 6 PM in the visitor's local time. The static favicon and home
 screen icons use the afternoon artwork. The WebP banners in `src/assets/paris`
 are available at 768, 1280 and 1920 pixels wide.
 
-[Compare the favicon variants](docs/favicon-preview.png). The site uses the closer crop.
-
 Menu and Contact use `?page=menu` and `?page=contact` so links can be refreshed on GitHub Pages.
 
 Run `npm test` for the clock checks, `npm run build` for a production build and
