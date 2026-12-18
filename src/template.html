@@ -29,15 +29,43 @@
       <button class="nav-btns" type="button">Contact</button>
     </nav>
   </header>
+  <!-- Inert candidates let the initial document start only the current route's image. -->
+  <template id="lead-images">
+    <img data-period="morning" alt="" srcset="./assets/paris/morning768.webp 768w, ./assets/paris/morning1280.webp 1280w, ./assets/paris/morning1920.webp 1920w">
+    <img data-period="afternoon" alt="" srcset="./assets/paris/afternoon768.webp 768w, ./assets/paris/afternoon1280.webp 1280w, ./assets/paris/afternoon1920.webp 1920w">
+    <img data-period="evening" alt="" srcset="./assets/paris/evening768.webp 768w, ./assets/paris/evening1280.webp 1280w, ./assets/paris/evening1920.webp 1920w">
+    <img data-menu alt="" srcset="./assets/food/croissant-thumb.webp 512w, ./assets/food/croissant-640.webp 640w, ./assets/food/croissant.webp 1024w"
+         sizes="(max-width: 768px) min(calc(100vw - 2rem), 400px), (max-width: 992px) 320px, 300px">
+  </template>
   <main id="content">
     <div class="home-container">
       <section class="hero-section">
-        <noscript><img class="hero-image" src="./assets/paris/afternoon1280.webp" alt=""></noscript>
+        <noscript><img width="1280" height="546" class="hero-image" src="./assets/paris/afternoon1280.webp" alt=""></noscript>
         <div class="hero-content">
           <h2>Welcome to Comfy Cafe</h2>
         </div>
       </section>
     </div>
+    <script>
+      (() => {
+        const page = new URLSearchParams(location.search).get('page') || location.pathname.split('/').pop();
+        if (page === 'menu' || page === 'contact') document.querySelector('.home-container').remove();
+        if (page === 'contact') return;
+
+        // Runs before the deferred bundle. Keep in sync with cafePeriod in cafeClock.mjs.
+        const hour = new Date().getHours();
+        const period = hour < 5 || hour >= 18 ? 'evening' : hour < 12 ? 'morning' : 'afternoon';
+        const candidates = document.getElementById('lead-images').content;
+        const image = candidates.querySelector(page === 'menu' ? '[data-menu]' : '[data-period="' + period + '"]');
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        preload.fetchPriority = 'high';
+        preload.imageSrcset = image.srcset;
+        preload.imageSizes = image.sizes;
+        document.head.append(preload);
+      })();
+    </script>
   </main>
   <footer>
     <div class="footer-content">

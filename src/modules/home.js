@@ -15,6 +15,8 @@ function createElement(type, className = null, textContent = null) {
 // Keep the selected image when the home page is rebuilt after navigation.
 export const heroImage = createElement('img', 'hero-image');
 heroImage.alt = '';
+heroImage.width = 1920;
+heroImage.height = 819;
 heroImage.fetchPriority = 'high';
 
 function homePage() {

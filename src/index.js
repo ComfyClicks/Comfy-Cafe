@@ -237,9 +237,8 @@ let currentPeriod;
 function updateHero() {
   if (heroImage.dataset.period === currentPeriod) return;
   heroImage.dataset.period = currentPeriod;
-  heroImage.srcset = [768, 1280, 1920]
-    .map(width => `${require(`./assets/paris/${currentPeriod}${width}.webp`)} ${width}w`)
-    .join(', ');
+  const images = document.getElementById('lead-images').content;
+  heroImage.srcset = images.querySelector(`[data-period="${currentPeriod}"]`).srcset;
 }
 
 startCafeClock(period => {

@@ -34,3 +34,16 @@ Menu and Contact use `?page=menu` and `?page=contact` so links can be refreshed 
 
 Run `npm test` for the clock checks, `npm run build` for a production build and
 `npm run deploy` to build and publish to the gh-pages branch.
+
+### Image loading
+
+The HTML template selects a responsive preload before the deferred application starts.
+Home preloads only the current period's banner, Menu preloads the first food photo,
+and Contact preloads neither. If the opening menu item or time boundaries change,
+update the preload in `src/template.html` too. Verify a cold load on each route
+and check for duplicate requests in the Network panel.
+
+Production serves fingerprinted assets through Cloudflare in front of GitHub Pages.
+The observed browser cache lifetime is four hours. Any longer browser TTL should
+apply only to content-hashed files under `/Comfy-Cafe/`, excluding HTML and
+stable filenames such as the install icons.

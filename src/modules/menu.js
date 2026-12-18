@@ -48,20 +48,24 @@ function menuSources(item) {
   return sources.join(', ');
 }
 
+// Match the early preload, including on browsers without automatic sizing.
+const cardSizes = document.getElementById('lead-images').content.querySelector('[data-menu]').sizes;
+
 // Create menu item element
 function createMenuItem(item) {
   const menuItem = document.createElement('div');
   menuItem.classList.add('menu-item', 'clickable');
   menuItem.dataset.itemId = item.id; // Store item ID for later reference
 
-  // Use template literal for cleaner HTML structure with responsive images
+  const lead = item === food[0];
   menuItem.innerHTML = `
     <img src="${item.image}" 
          srcset="${menuSources(item)}"
-         sizes="auto, (max-width: 768px) min(calc(100vw - 2rem), 400px), (max-width: 992px) 320px, 300px"
+         sizes="${lead ? cardSizes : 'auto, ' + cardSizes}"
+         width="1024" height="1024"
          alt="${item.name}" 
          class="item-picture" 
-         loading="lazy">
+         ${lead ? 'fetchpriority="high"' : 'loading="lazy"'}>
     <h2 class="item-name">${item.name}</h2>
     <p class="price">$${item.price.toFixed(2)}</p>
     <p class="item-description">${item.description}</p>
