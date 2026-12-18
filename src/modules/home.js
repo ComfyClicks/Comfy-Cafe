@@ -12,12 +12,16 @@ function createElement(type, className = null, textContent = null) {
   return element;
 }
 
+// Keep the selected image when the home page is rebuilt after navigation.
+export const heroImage = createElement('img', 'hero-image');
+heroImage.alt = '';
+heroImage.fetchPriority = 'high';
+
 function homePage() {
   const homeContainer = createElement('div', 'home-container');
   
   // Hero Section
   const heroSection = createElement('section', 'hero-section');
-  const heroImage = createElement('div', 'hero-image');
   const heroContent = createElement('div', 'hero-content');
   const heroHeading = createElement('h2', null, 'Welcome to Comfy Cafe');
   

@@ -1,7 +1,11 @@
+// Emit the two icons referenced by relative URL in site.webmanifest.
+import './assets/web-app-manifest-192x192.png';
+import './assets/web-app-manifest-512x512.png';
+import { startCafeClock } from './modules/cafeClock.mjs';
 import './normalize.css';
 import './global.css';
 import './home.css'; // Pre-load home CSS since it's the default landing page
-import homePage from './modules/home.js';
+import homePage, { heroImage } from './modules/home.js';
 import contactPage from './modules/contact.js';
 import createMenu from './modules/menu.js';
 
@@ -63,10 +67,10 @@ const pageManager = {
 
   // History Management
   getBasePath() {
-    return window.location.hostname.includes('github.io') ? '/Comfy-Cafe/' : '';
+    return window.location.pathname.startsWith('/Comfy-Cafe/') ? '/Comfy-Cafe/' : '/';
   },
 
-  async navigate(pageName) {
+  async navigate(pageName, initial = false) {
     let pageFunction, navIndex, urlPath;
     const basePath = this.getBasePath();
   
@@ -74,12 +78,12 @@ const pageManager = {
       case 'menu':
         pageFunction = createMenu;
         navIndex = 1;
-        urlPath = `${basePath}menu`;
+        urlPath = `${basePath}?page=menu`;
         break;
       case 'contact':
         pageFunction = contactPage;
         navIndex = 2;
-        urlPath = `${basePath}contact`;
+        urlPath = `${basePath}?page=contact`;
         break;
       case 'home':
       default:
@@ -93,7 +97,7 @@ const pageManager = {
     await loadPageStyles(pageName);
 
     // Only push state if URL is changing
-    if (window.location.pathname !== urlPath) {
+    if (!initial && window.location.pathname + window.location.search !== urlPath) {
       const state = { page: pageName, navIndex: navIndex };
       history.pushState(state, '', urlPath);
     }
@@ -160,20 +164,17 @@ const pageManager = {
 
   // History Management: Handle initial page load
   async handleInitialLoad() {
-    const path = window.location.pathname;
-    let pageName = ''; // Default
-    if (path === '/menu') {
-      pageName = 'menu';
-    } else if (path === '/contact') {
-      pageName = 'contact';
-    }
+    // Query URLs survive refreshes on static hosts without route rewrites.
+    const url = new URL(window.location.href);
+    const requested = url.searchParams.get('page') || url.pathname.slice(this.getBasePath().length);
+    const pageName = ['menu', 'contact'].includes(requested) ? requested : 'home';
 
     // Load the initial page content (await to ensure CSS loads first)
-    await this.navigate(pageName);
+    await this.navigate(pageName, true);
 
     // Replace the initial history state so 'back' from the first page works correctly
     const initialState = { page: pageName, navIndex: this.activeNavIndex };
-    history.replaceState(initialState, '', window.location.pathname);
+    history.replaceState(initialState, '', window.location.href);
   },
 
   setupMobileNav() {
@@ -216,6 +217,28 @@ const pageManager = {
     });
   }
 };
+
+const favicon = document.querySelector('link[rel="icon"]');
+const icons = {
+  morning: require('./assets/morning.png'),
+  afternoon: require('./assets/afternoon.png'),
+  evening: require('./assets/evening.png'),
+};
+const badge = document.createElement('img');
+badge.alt = '';
+badge.width = badge.height = 56;
+document.querySelector('.footer-content').prepend(badge);
+
+startCafeClock(period => {
+  if (heroImage.dataset.period === period) return;
+  heroImage.dataset.period = period;
+  heroImage.srcset = [768, 1280, 1920]
+    .map(width => `${require(`./assets/paris/${period}${width}.webp`)} ${width}w`)
+    .join(', ');
+  badge.src = require(`./assets/paris/${period}.png`);
+  const icon = icons[period];
+  if (favicon.getAttribute('href') !== icon) favicon.href = icon;
+});
 
 // Initialize the application
 (async () => {

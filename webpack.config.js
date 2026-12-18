@@ -84,6 +84,12 @@ module.exports = {
         loader: 'html-loader',
       },
       {
+        test: /web-app-manifest-\d+x\d+\.png$/,
+        type: 'asset/resource',
+        generator: { filename: '[name][ext]' },
+      },
+      {
+        exclude: /web-app-manifest-\d+x\d+\.png$/,
         test: /\.(png|svg|jpg|jpeg|gif|webp)$/i,
         type: 'asset/resource',
       },

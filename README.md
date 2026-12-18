@@ -2,7 +2,7 @@
 
 # Comfy Cafe
 
-## 🥐 🍩 👀 🍪 ☕️ 🥐 [Live Preview](https://comfyclicks.github.io/Comfy-Cafe/) 🧁 🍩 👀 🍪 ☕️ 🧁
+## 🥐 🍩 👀 🍪 ☕️ 🥐 [Live Preview](https://andywhite.cv/Comfy-Cafe/) 🧁 🍩 👀 🍪 ☕️ 🧁
 
 <img src="./src/assets/screenshot-1.png" width="800px">
 <br></br>
@@ -20,3 +20,17 @@
 <img src="https://img.shields.io/badge/github%20pages-121013?style=for-the-badge&logo=github&logoColor=white">
 
 </div>
+
+### Local-time artwork
+
+The full-width home banner, cropped tab icon and full footer badge change together
+at 5 AM, noon and 6 PM in the visitor's local time. The static favicon and home
+screen icons use the afternoon artwork. The WebP banners in `src/assets/paris`
+are available at 768, 1280 and 1920 pixels wide.
+
+[Compare the favicon variants](docs/favicon-preview.png). The site uses the closer crop.
+
+Menu and Contact use `?page=menu` and `?page=contact` so links can be refreshed on GitHub Pages.
+
+Run `npm test` for the clock checks, `npm run build` for a production build and
+`npm run deploy` to build and publish to the gh-pages branch.
