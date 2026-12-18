@@ -112,6 +112,7 @@ const pageManager = {
     window.scrollTo(0, 0);
     const page = pageFunction();
     this.content.appendChild(page);
+    if (pageFunction === homePage) updateHero();
     this.setActiveNav(navIndex);
   },
 
@@ -226,15 +227,25 @@ const icons = {
 };
 const badge = document.createElement('img');
 badge.alt = '';
+badge.loading = 'lazy';
 badge.width = badge.height = 56;
 document.querySelector('.footer-content').prepend(badge);
 
-startCafeClock(period => {
-  if (heroImage.dataset.period === period) return;
-  heroImage.dataset.period = period;
+let currentPeriod;
+
+// Assigning srcset even to a detached image starts a download.
+function updateHero() {
+  if (heroImage.dataset.period === currentPeriod) return;
+  heroImage.dataset.period = currentPeriod;
   heroImage.srcset = [768, 1280, 1920]
-    .map(width => `${require(`./assets/paris/${period}${width}.webp`)} ${width}w`)
+    .map(width => `${require(`./assets/paris/${currentPeriod}${width}.webp`)} ${width}w`)
     .join(', ');
+}
+
+startCafeClock(period => {
+  if (currentPeriod === period) return;
+  currentPeriod = period;
+  if (heroImage.isConnected) updateHero();
   badge.src = require(`./assets/paris/${period}.png`);
   const icon = icons[period];
   if (favicon.getAttribute('href') !== icon) favicon.href = icon;

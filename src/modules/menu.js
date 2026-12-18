@@ -41,6 +41,13 @@ function createMenuSection(title, items) {
   return section;
 }
 
+function menuSources(item) {
+  const sources = [`${item.imageThumbnail} 512w`];
+  if (item.imageMedium) sources.push(`${item.imageMedium} 640w`);
+  sources.push(`${item.image} 1024w`);
+  return sources.join(', ');
+}
+
 // Create menu item element
 function createMenuItem(item) {
   const menuItem = document.createElement('div');
@@ -50,8 +57,8 @@ function createMenuItem(item) {
   // Use template literal for cleaner HTML structure with responsive images
   menuItem.innerHTML = `
     <img src="${item.image}" 
-         srcset="${item.imageThumbnail} 512w, ${item.image} 1024w"
-         sizes="(max-width: 768px) 512px, 1024px"
+         srcset="${menuSources(item)}"
+         sizes="auto, (max-width: 768px) min(calc(100vw - 2rem), 400px), (max-width: 992px) 320px, 300px"
          alt="${item.name}" 
          class="item-picture" 
          loading="lazy">
@@ -125,7 +132,7 @@ function showItemModal(item) {
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
       </div>
       <img src="${item.image}" 
-           srcset="${item.imageThumbnail} 512w, ${item.image} 1024w"
+           srcset="${menuSources(item)}"
            sizes="(max-width: 768px) 100vw, 800px"
            alt="${item.name}" 
            class="modal-image" 
@@ -263,7 +270,7 @@ function navigateToItem(modal, newItem) {
   // Update content after a short delay to allow animation start
   setTimeout(() => {
     img.src = newItem.image;
-    img.srcset = `${newItem.imageThumbnail} 512w, ${newItem.image} 1024w`;
+    img.srcset = menuSources(newItem);
     img.alt = newItem.name;
     nameEl.textContent = newItem.name;
     priceEl.textContent = `$${newItem.price.toFixed(2)}`;

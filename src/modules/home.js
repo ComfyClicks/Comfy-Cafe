@@ -101,7 +101,7 @@ function homePage() {
     menuItem.innerHTML = `
       <img src="${item.imageMedium}"
            srcset="${item.imageThumbnail} 512w, ${item.imageMedium} 640w"
-           sizes="(max-width: 768px) calc(100vw - 4rem), (max-width: 1056px) calc((100vw - 18rem) / 2), 300px"
+           sizes="auto, (max-width: 595px) calc(100vw - 4rem), (max-width: 768px) 336px, (max-width: 867px) calc(100vw - 16rem), (max-width: 1189px) calc((100vw - 18rem) / 2), 300px"
            width="640"
            height="640"
            alt="${item.name}" 
