@@ -6,16 +6,14 @@ A Paris café website built with vanilla JavaScript, CSS and Webpack. Browse pas
 
 ![Comfy Cafe at twilight, with the terrace lit up beside the Seine](docs/screenshots/twilight.webp)
 
-## How the café changes throughout the day
+## Morning, afternoon and twilight
 
-The view stays the same, but the light changes. Morning sun filters through the blossoms, the bridge turns gold in the afternoon, and the café lanterns come on at twilight. The homepage banner, browser tab icon and footer badge change together using the visitor’s local clock. No location permission is needed.
+The banner, browser tab icon and footer logo change automatically based on your local time. Select a screenshot below to see the full-size image.
 
 | Morning · 5 am to noon | Afternoon · noon to 6 pm | Twilight · 6 pm to 5 am |
 | :---: | :---: | :---: |
 | [![Sunlit terrace](docs/screenshots/morning.webp)](docs/screenshots/morning.webp) | [![Golden light on the river](docs/screenshots/afternoon.webp)](docs/screenshots/afternoon.webp) | [![Lanterns beside the Seine](docs/screenshots/twilight.webp)](docs/screenshots/twilight.webp) |
 | ![Morning badge](src/assets/paris/morning.png) | ![Afternoon badge](src/assets/paris/afternoon.png) | ![Twilight badge](src/assets/paris/evening.png) |
-
-[The café clock](src/modules/cafeClock.mjs) schedules the next change and checks the time again when the tab becomes visible or the browser restores the page. Leave the site open at 5:59 pm and the evening scene appears a minute later, without a refresh. The static favicon and home screen icons use the afternoon artwork.
 
 ## Browse the menu
 
